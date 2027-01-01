@@ -940,7 +940,7 @@ impl<A, F, B> Apply<A, F, B> for Option<A>
     where F: FnOnce(A) -> B,
 {
     fn ap(self, f: Self::Target2) -> Self::Target {
-        self.and_then(|v| f.map(|z| z(v)))
+        self.and_then(|v| f.map(|z| v(z)))
     }
 }
 
